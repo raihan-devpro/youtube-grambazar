@@ -1,0 +1,22 @@
+{
+  "initialized": true,
+  "mode": "file-router",
+  "projectName": "",
+  "typescript": true,
+  "tailwind": true,
+  "git": true,
+  "addOnOptions": {},
+  "packageManager": "bun",
+  "version": 1,
+  "framework": "react-cra",
+  "chosenAddOns": [
+    "form",
+    "oRPC",
+    "shadcn",
+    "table",
+    "start",
+    "tanstack-query",
+    "eslint",
+    "nitro"
+  ]
+}
