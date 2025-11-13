@@ -15,7 +15,9 @@ import { Route as HomeIndexRouteImport } from './routes/_home/index'
 import { Route as ProductIdRouteImport } from './routes/product/$id'
 import { Route as ApiSplatRouteImport } from './routes/api.$'
 import { Route as HomeShopRouteImport } from './routes/_home/shop'
+import { Route as HomeCategoryRouteImport } from './routes/_home/category'
 import { Route as HomeCartRouteImport } from './routes/_home/cart'
+import { Route as HomeAccountRouteImport } from './routes/_home/account'
 import { Route as ApiRpcSplatRouteImport } from './routes/api.rpc.$'
 
 const HomeRouteRoute = HomeRouteRouteImport.update({
@@ -47,9 +49,19 @@ const HomeShopRoute = HomeShopRouteImport.update({
   path: '/shop',
   getParentRoute: () => HomeRouteRoute,
 } as any)
+const HomeCategoryRoute = HomeCategoryRouteImport.update({
+  id: '/category',
+  path: '/category',
+  getParentRoute: () => HomeRouteRoute,
+} as any)
 const HomeCartRoute = HomeCartRouteImport.update({
   id: '/cart',
   path: '/cart',
+  getParentRoute: () => HomeRouteRoute,
+} as any)
+const HomeAccountRoute = HomeAccountRouteImport.update({
+  id: '/account',
+  path: '/account',
   getParentRoute: () => HomeRouteRoute,
 } as any)
 const ApiRpcSplatRoute = ApiRpcSplatRouteImport.update({
@@ -59,7 +71,9 @@ const ApiRpcSplatRoute = ApiRpcSplatRouteImport.update({
 } as any)
 
 export interface FileRoutesByFullPath {
+  '/account': typeof HomeAccountRoute
   '/cart': typeof HomeCartRoute
+  '/category': typeof HomeCategoryRoute
   '/shop': typeof HomeShopRoute
   '/api/$': typeof ApiSplatRoute
   '/product/$id': typeof ProductIdRoute
@@ -68,7 +82,9 @@ export interface FileRoutesByFullPath {
   '/api/rpc/$': typeof ApiRpcSplatRoute
 }
 export interface FileRoutesByTo {
+  '/account': typeof HomeAccountRoute
   '/cart': typeof HomeCartRoute
+  '/category': typeof HomeCategoryRoute
   '/shop': typeof HomeShopRoute
   '/api/$': typeof ApiSplatRoute
   '/product/$id': typeof ProductIdRoute
@@ -79,7 +95,9 @@ export interface FileRoutesByTo {
 export interface FileRoutesById {
   __root__: typeof rootRouteImport
   '/_home': typeof HomeRouteRouteWithChildren
+  '/_home/account': typeof HomeAccountRoute
   '/_home/cart': typeof HomeCartRoute
+  '/_home/category': typeof HomeCategoryRoute
   '/_home/shop': typeof HomeShopRoute
   '/api/$': typeof ApiSplatRoute
   '/product/$id': typeof ProductIdRoute
@@ -90,7 +108,9 @@ export interface FileRoutesById {
 export interface FileRouteTypes {
   fileRoutesByFullPath: FileRoutesByFullPath
   fullPaths:
+    | '/account'
     | '/cart'
+    | '/category'
     | '/shop'
     | '/api/$'
     | '/product/$id'
@@ -99,7 +119,9 @@ export interface FileRouteTypes {
     | '/api/rpc/$'
   fileRoutesByTo: FileRoutesByTo
   to:
+    | '/account'
     | '/cart'
+    | '/category'
     | '/shop'
     | '/api/$'
     | '/product/$id'
@@ -109,7 +131,9 @@ export interface FileRouteTypes {
   id:
     | '__root__'
     | '/_home'
+    | '/_home/account'
     | '/_home/cart'
+    | '/_home/category'
     | '/_home/shop'
     | '/api/$'
     | '/product/$id'
@@ -170,11 +194,25 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof HomeShopRouteImport
       parentRoute: typeof HomeRouteRoute
     }
+    '/_home/category': {
+      id: '/_home/category'
+      path: '/category'
+      fullPath: '/category'
+      preLoaderRoute: typeof HomeCategoryRouteImport
+      parentRoute: typeof HomeRouteRoute
+    }
     '/_home/cart': {
       id: '/_home/cart'
       path: '/cart'
       fullPath: '/cart'
       preLoaderRoute: typeof HomeCartRouteImport
+      parentRoute: typeof HomeRouteRoute
+    }
+    '/_home/account': {
+      id: '/_home/account'
+      path: '/account'
+      fullPath: '/account'
+      preLoaderRoute: typeof HomeAccountRouteImport
       parentRoute: typeof HomeRouteRoute
     }
     '/api/rpc/$': {
@@ -188,13 +226,17 @@ declare module '@tanstack/react-router' {
 }
 
 interface HomeRouteRouteChildren {
+  HomeAccountRoute: typeof HomeAccountRoute
   HomeCartRoute: typeof HomeCartRoute
+  HomeCategoryRoute: typeof HomeCategoryRoute
   HomeShopRoute: typeof HomeShopRoute
   HomeIndexRoute: typeof HomeIndexRoute
 }
 
 const HomeRouteRouteChildren: HomeRouteRouteChildren = {
+  HomeAccountRoute: HomeAccountRoute,
   HomeCartRoute: HomeCartRoute,
+  HomeCategoryRoute: HomeCategoryRoute,
   HomeShopRoute: HomeShopRoute,
   HomeIndexRoute: HomeIndexRoute,
 }
