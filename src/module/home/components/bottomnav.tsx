@@ -1,5 +1,5 @@
 import { Link, useLocation } from '@tanstack/react-router'
-import { HomeIcon, ShoppingBasket, ShoppingCart, SquareUserRound } from 'lucide-react'
+import { CircleUser, HomeIcon, ShoppingBasket, ShoppingCart} from 'lucide-react'
 
 import { BiCategoryAlt } from "react-icons/bi";
 type Props = {}
@@ -40,8 +40,8 @@ const BottomNavItems = [
   },
   {
     href: '/account',
-    Icon: SquareUserRound,
-    ActiveIcon: SquareUserRound,
+    Icon: CircleUser,
+    ActiveIcon: CircleUser,
     count: undefined,
     hidden: true,
 
@@ -65,7 +65,7 @@ export default function BottomNav({ }: Props) {
                 key={index}
                 className='flex flex-col cursor-pointer items-center relative group'
               >
-                <item.Icon  className='size-6'/>
+                {pathname === item.href ? <item.ActiveIcon className='size-5 text-primary' /> : <item.Icon className='size-5' />}
                 {pathname === item.href && <span className="absolute -bottom-1  w-6 h-1 rounded-full bg-primary"></span>}
               </Link>
             )

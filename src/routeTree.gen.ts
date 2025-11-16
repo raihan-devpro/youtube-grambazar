@@ -10,34 +10,26 @@
 
 import { Route as rootRouteImport } from './routes/__root'
 import { Route as HomeRouteRouteImport } from './routes/_home/route'
-import { Route as ProductIndexRouteImport } from './routes/product/index'
 import { Route as HomeIndexRouteImport } from './routes/_home/index'
-import { Route as ProductIdRouteImport } from './routes/product/$id'
 import { Route as ApiSplatRouteImport } from './routes/api.$'
 import { Route as HomeShopRouteImport } from './routes/_home/shop'
 import { Route as HomeCategoryRouteImport } from './routes/_home/category'
 import { Route as HomeCartRouteImport } from './routes/_home/cart'
 import { Route as HomeAccountRouteImport } from './routes/_home/account'
+import { Route as PagesAuthRouteRouteImport } from './routes/_pages/auth/route'
+import { Route as PagesProductIndexRouteImport } from './routes/_pages/product/index'
+import { Route as PagesAuthIndexRouteImport } from './routes/_pages/auth/index'
 import { Route as ApiRpcSplatRouteImport } from './routes/api.rpc.$'
+import { Route as PagesProductIdRouteImport } from './routes/_pages/product/$id'
 
 const HomeRouteRoute = HomeRouteRouteImport.update({
   id: '/_home',
-  getParentRoute: () => rootRouteImport,
-} as any)
-const ProductIndexRoute = ProductIndexRouteImport.update({
-  id: '/product/',
-  path: '/product/',
   getParentRoute: () => rootRouteImport,
 } as any)
 const HomeIndexRoute = HomeIndexRouteImport.update({
   id: '/',
   path: '/',
   getParentRoute: () => HomeRouteRoute,
-} as any)
-const ProductIdRoute = ProductIdRouteImport.update({
-  id: '/product/$id',
-  path: '/product/$id',
-  getParentRoute: () => rootRouteImport,
 } as any)
 const ApiSplatRoute = ApiSplatRouteImport.update({
   id: '/api/$',
@@ -64,22 +56,44 @@ const HomeAccountRoute = HomeAccountRouteImport.update({
   path: '/account',
   getParentRoute: () => HomeRouteRoute,
 } as any)
+const PagesAuthRouteRoute = PagesAuthRouteRouteImport.update({
+  id: '/_pages/auth',
+  path: '/auth',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const PagesProductIndexRoute = PagesProductIndexRouteImport.update({
+  id: '/_pages/product/',
+  path: '/product/',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const PagesAuthIndexRoute = PagesAuthIndexRouteImport.update({
+  id: '/',
+  path: '/',
+  getParentRoute: () => PagesAuthRouteRoute,
+} as any)
 const ApiRpcSplatRoute = ApiRpcSplatRouteImport.update({
   id: '/api/rpc/$',
   path: '/api/rpc/$',
   getParentRoute: () => rootRouteImport,
 } as any)
+const PagesProductIdRoute = PagesProductIdRouteImport.update({
+  id: '/_pages/product/$id',
+  path: '/product/$id',
+  getParentRoute: () => rootRouteImport,
+} as any)
 
 export interface FileRoutesByFullPath {
+  '/auth': typeof PagesAuthRouteRouteWithChildren
   '/account': typeof HomeAccountRoute
   '/cart': typeof HomeCartRoute
   '/category': typeof HomeCategoryRoute
   '/shop': typeof HomeShopRoute
   '/api/$': typeof ApiSplatRoute
-  '/product/$id': typeof ProductIdRoute
   '/': typeof HomeIndexRoute
-  '/product': typeof ProductIndexRoute
+  '/product/$id': typeof PagesProductIdRoute
   '/api/rpc/$': typeof ApiRpcSplatRoute
+  '/auth/': typeof PagesAuthIndexRoute
+  '/product': typeof PagesProductIndexRoute
 }
 export interface FileRoutesByTo {
   '/account': typeof HomeAccountRoute
@@ -87,36 +101,41 @@ export interface FileRoutesByTo {
   '/category': typeof HomeCategoryRoute
   '/shop': typeof HomeShopRoute
   '/api/$': typeof ApiSplatRoute
-  '/product/$id': typeof ProductIdRoute
   '/': typeof HomeIndexRoute
-  '/product': typeof ProductIndexRoute
+  '/product/$id': typeof PagesProductIdRoute
   '/api/rpc/$': typeof ApiRpcSplatRoute
+  '/auth': typeof PagesAuthIndexRoute
+  '/product': typeof PagesProductIndexRoute
 }
 export interface FileRoutesById {
   __root__: typeof rootRouteImport
   '/_home': typeof HomeRouteRouteWithChildren
+  '/_pages/auth': typeof PagesAuthRouteRouteWithChildren
   '/_home/account': typeof HomeAccountRoute
   '/_home/cart': typeof HomeCartRoute
   '/_home/category': typeof HomeCategoryRoute
   '/_home/shop': typeof HomeShopRoute
   '/api/$': typeof ApiSplatRoute
-  '/product/$id': typeof ProductIdRoute
   '/_home/': typeof HomeIndexRoute
-  '/product/': typeof ProductIndexRoute
+  '/_pages/product/$id': typeof PagesProductIdRoute
   '/api/rpc/$': typeof ApiRpcSplatRoute
+  '/_pages/auth/': typeof PagesAuthIndexRoute
+  '/_pages/product/': typeof PagesProductIndexRoute
 }
 export interface FileRouteTypes {
   fileRoutesByFullPath: FileRoutesByFullPath
   fullPaths:
+    | '/auth'
     | '/account'
     | '/cart'
     | '/category'
     | '/shop'
     | '/api/$'
-    | '/product/$id'
     | '/'
-    | '/product'
+    | '/product/$id'
     | '/api/rpc/$'
+    | '/auth/'
+    | '/product'
   fileRoutesByTo: FileRoutesByTo
   to:
     | '/account'
@@ -124,30 +143,34 @@ export interface FileRouteTypes {
     | '/category'
     | '/shop'
     | '/api/$'
-    | '/product/$id'
     | '/'
-    | '/product'
+    | '/product/$id'
     | '/api/rpc/$'
+    | '/auth'
+    | '/product'
   id:
     | '__root__'
     | '/_home'
+    | '/_pages/auth'
     | '/_home/account'
     | '/_home/cart'
     | '/_home/category'
     | '/_home/shop'
     | '/api/$'
-    | '/product/$id'
     | '/_home/'
-    | '/product/'
+    | '/_pages/product/$id'
     | '/api/rpc/$'
+    | '/_pages/auth/'
+    | '/_pages/product/'
   fileRoutesById: FileRoutesById
 }
 export interface RootRouteChildren {
   HomeRouteRoute: typeof HomeRouteRouteWithChildren
+  PagesAuthRouteRoute: typeof PagesAuthRouteRouteWithChildren
   ApiSplatRoute: typeof ApiSplatRoute
-  ProductIdRoute: typeof ProductIdRoute
-  ProductIndexRoute: typeof ProductIndexRoute
+  PagesProductIdRoute: typeof PagesProductIdRoute
   ApiRpcSplatRoute: typeof ApiRpcSplatRoute
+  PagesProductIndexRoute: typeof PagesProductIndexRoute
 }
 
 declare module '@tanstack/react-router' {
@@ -159,26 +182,12 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof HomeRouteRouteImport
       parentRoute: typeof rootRouteImport
     }
-    '/product/': {
-      id: '/product/'
-      path: '/product'
-      fullPath: '/product'
-      preLoaderRoute: typeof ProductIndexRouteImport
-      parentRoute: typeof rootRouteImport
-    }
     '/_home/': {
       id: '/_home/'
       path: '/'
       fullPath: '/'
       preLoaderRoute: typeof HomeIndexRouteImport
       parentRoute: typeof HomeRouteRoute
-    }
-    '/product/$id': {
-      id: '/product/$id'
-      path: '/product/$id'
-      fullPath: '/product/$id'
-      preLoaderRoute: typeof ProductIdRouteImport
-      parentRoute: typeof rootRouteImport
     }
     '/api/$': {
       id: '/api/$'
@@ -215,11 +224,39 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof HomeAccountRouteImport
       parentRoute: typeof HomeRouteRoute
     }
+    '/_pages/auth': {
+      id: '/_pages/auth'
+      path: '/auth'
+      fullPath: '/auth'
+      preLoaderRoute: typeof PagesAuthRouteRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/_pages/product/': {
+      id: '/_pages/product/'
+      path: '/product'
+      fullPath: '/product'
+      preLoaderRoute: typeof PagesProductIndexRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/_pages/auth/': {
+      id: '/_pages/auth/'
+      path: '/'
+      fullPath: '/auth/'
+      preLoaderRoute: typeof PagesAuthIndexRouteImport
+      parentRoute: typeof PagesAuthRouteRoute
+    }
     '/api/rpc/$': {
       id: '/api/rpc/$'
       path: '/api/rpc/$'
       fullPath: '/api/rpc/$'
       preLoaderRoute: typeof ApiRpcSplatRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/_pages/product/$id': {
+      id: '/_pages/product/$id'
+      path: '/product/$id'
+      fullPath: '/product/$id'
+      preLoaderRoute: typeof PagesProductIdRouteImport
       parentRoute: typeof rootRouteImport
     }
   }
@@ -245,12 +282,25 @@ const HomeRouteRouteWithChildren = HomeRouteRoute._addFileChildren(
   HomeRouteRouteChildren,
 )
 
+interface PagesAuthRouteRouteChildren {
+  PagesAuthIndexRoute: typeof PagesAuthIndexRoute
+}
+
+const PagesAuthRouteRouteChildren: PagesAuthRouteRouteChildren = {
+  PagesAuthIndexRoute: PagesAuthIndexRoute,
+}
+
+const PagesAuthRouteRouteWithChildren = PagesAuthRouteRoute._addFileChildren(
+  PagesAuthRouteRouteChildren,
+)
+
 const rootRouteChildren: RootRouteChildren = {
   HomeRouteRoute: HomeRouteRouteWithChildren,
+  PagesAuthRouteRoute: PagesAuthRouteRouteWithChildren,
   ApiSplatRoute: ApiSplatRoute,
-  ProductIdRoute: ProductIdRoute,
-  ProductIndexRoute: ProductIndexRoute,
+  PagesProductIdRoute: PagesProductIdRoute,
   ApiRpcSplatRoute: ApiRpcSplatRoute,
+  PagesProductIndexRoute: PagesProductIndexRoute,
 }
 export const routeTree = rootRouteImport
   ._addFileChildren(rootRouteChildren)

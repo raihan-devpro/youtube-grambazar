@@ -1,0 +1,78 @@
+services:
+  directus:
+    image: 'directus/directus:11'
+    ports:
+      - '8055:8055'
+    volumes:
+      - 'directus-uploads:/directus/uploads'
+      - 'directus-extensions:/directus/extensions'
+      - 'directus-templates:/directus/templates'
+    environment:
+      - SERVICE_URL_DIRECTUS_8055
+      - KEY=ZnPCjzOnxUNctJoneMJrTU51qj6bsNjl67FcL68QY7DJ6ZsEyvXmg4yysL9CcQE5
+      - SECRET=sI55mqp7AVJczMaUe7cmwGCJljaBRXNjHuGrHMG1YoGxLH8hzhPkLXCa16rlOrpu
+      - 'ADMIN_EMAIL=${ADMIN_EMAIL:-admin@example.com}'
+      - ADMIN_PASSWORD=123456
+      - DB_CLIENT=postgres
+      - DB_HOST=postgresql
+      - DB_PORT=5432
+      - 'DB_DATABASE=${POSTGRESQL_DATABASE:-directus}'
+      - DB_USER=postgres
+      - DB_PASSWORD=postgres
+      - REDIS_HOST=redis
+      - REDIS_PORT=6379
+      - WEBSOCKETS_ENABLED=true
+      - ACCESS_TOKEN_TTL=604800
+      - REFRESH_TOKEN_TTL=2592000
+    # healthcheck:
+    #   test:
+    #     - CMD
+    #     - wget
+    #     - '-q'
+    #     - '--spider'
+    #     - 'http://127.0.0.1:8055/admin/login'
+    #   interval: 5s
+    #   timeout: 20s
+    #   retries: 10
+    # depends_on:
+    #   postgresql:
+    #     condition: service_healthy
+    #   redis:
+    #     condition: service_healthy
+  postgresql:
+    image: 'postgis/postgis:latest'
+    # platform: linux/amd64
+    volumes:
+      - 'directus-postgresql-data:/var/lib/postgresql/data'
+    environment:
+      - 'POSTGRES_USER=postgres'
+      - 'POSTGRES_PASSWORD=postgres'
+      - 'POSTGRES_DB=directus'
+    # healthcheck:
+    #   test:
+    #     - CMD-SHELL
+    #     - 'pg_isready -U $${POSTGRES_USER} -d $${POSTGRES_DB}'
+    #   interval: 5s
+    #   timeout: 20s
+    #   retries: 10
+  redis:
+    image: 'redis:latest'
+    command: 'redis-server --appendonly yes'
+    volumes:
+      - 'directus-redis-data:/data'
+    # healthcheck:
+    #   test:
+    #     - CMD
+    #     - redis-cli
+    #     - ping
+    #   interval: 5s
+    #   timeout: 20s
+    #   retries: 10
+
+volumes:
+  directus-uploads:
+  directus-extensions:
+  directus-templates:
+  directus-postgresql-data:
+  directus-redis-data:
+  data:
